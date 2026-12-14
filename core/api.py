@@ -51,6 +51,7 @@ from .models import (
     TravelScale,
 )
 from . import acuerdos, services, vacations
+from .net import client_ip
 from .views import KIND_TITLES, ROLE_LABELS, decorate, filtered_cases, record_failure
 from .workflows import (
     DOCS,
@@ -527,7 +528,7 @@ class LoginApiView(BaseApiView):
             return self.json_error('Primero debe configurar el administrador inicial.', status=400)
         body = self.parse_body(request)
         username = str(body.get('username', ''))[:150]
-        key = hashlib.sha256((request.META.get('REMOTE_ADDR', '') + '|' + username.casefold()).encode()).hexdigest()
+        key = hashlib.sha256((client_ip(request) + '|' + username.casefold()).encode()).hexdigest()
         now = timezone.now()
         attempt = LoginAttempt.objects.filter(key=key).first()
         if attempt and attempt.failures >= 5 and attempt.last_attempt > now - timedelta(minutes=15):
