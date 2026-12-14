@@ -43,6 +43,10 @@ Como alternativa para crear el primer administrador:
 
 En producción la aplicación corre como **un solo servicio en Render**: Django sirve la API y también la interfaz en React ya compilada, con la base de datos en un disco persistente (~US$7–8 al mes). Los archivos son `render.yaml`, `Dockerfile` y `deploy/start.sh`. El paso a paso, los respaldos, la restauración y los problemas comunes están en [docs/despliegue.md](docs/despliegue.md).
 
+## Manual de usuario
+
+La guía paso a paso para funcionarios, responsables de trámite y administradores está en [docs/manual-usuario.md](docs/manual-usuario.md).
+
 ## Primer recorrido
 
 1. Entre como administrador y abra **Usuarios y permisos**. Cree los usuarios de cada dependencia y asigne sus roles. Puede cambiar permisos, desactivar usuarios y restablecer contraseñas; el sistema conserva al menos un administrador activo.

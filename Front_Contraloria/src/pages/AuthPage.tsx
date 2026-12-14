@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import logoContraloria from '../assets/logo-contraloria.png';
 import { FlashMessages } from '../components/FlashMessages';
 import type { FlashMessage } from '../components/Layout';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -64,7 +63,7 @@ export function AuthPage({ setupMode, messages, onDismissMessage, onAuthSuccess 
           <div className="auth-brand">
             <span className="brand-mark">
               <img
-                src={logoContraloria}
+                src="/contraloria-logo.svg"
                 alt="Escudo Contraloría Municipal de Pasto"
                 className="brand-mark-logo"
               />

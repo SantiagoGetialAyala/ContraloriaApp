@@ -1,5 +1,4 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import logoContraloria from '../assets/logo-contraloria.png';
 import type { RouteMatch } from '../domain/NavigationController';
 import type { UsuarioSesion } from '../domain/Usuario';
 import type { CaseKind } from '../domain/types';
@@ -73,7 +72,7 @@ export function Layout({ usuario, route, activeCaseKind, messages, onDismissMess
     <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} id="sidebar" aria-label="Menú de trabajo">
       <AppLink className="brand" to="/" onClick={closeSidebar}>
         <span className="brand-mark" aria-hidden="true">
-          <img src={logoContraloria} alt="" className="brand-mark-logo" />
+          <img src="/contraloria-emblem.svg" alt="" className="brand-mark-logo" />
         </span>
         <span>Talento Humano<small>Contraloría Municipal de Pasto</small></span>
       </AppLink>
