@@ -1,0 +1,12 @@
+.git
+.venv
+var
+var-demo
+staticfiles
+**/__pycache__
+**/*.pyc
+**/node_modules
+Front_Contraloria/dist
+*.sqlite3
+tests
+docs

@@ -1,0 +1,29 @@
+# Despliegue en Render: un solo servicio web (Django + React) con un disco para la base de datos.
+# Render lo lee al crear el servicio desde «New → Blueprint».
+services:
+  - type: web
+    name: talento-contraloria
+    runtime: docker
+    plan: starter            # Plan pago más pequeño: el gratuito no permite discos.
+    region: virginia
+    branch: main             # Cada push a main despliega.
+    autoDeploy: true
+    healthCheckPath: /api/health/
+    disk:
+      name: datos
+      mountPath: /var/data
+      sizeGB: 1              # Se puede ampliar después; no se puede reducir.
+    envVars:
+      - key: TALENTO_PRODUCTION
+        value: "1"
+      - key: TALENTO_SERVE_FRONTEND
+        value: "1"
+      - key: TALENTO_TRUST_FORWARDED_FOR
+        value: "1"
+      - key: TALENTO_DATA_DIR
+        value: /var/data
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Si se usa un dominio propio, agregarlo aquí separado por comas (además del de Render):
+      # - key: DJANGO_ALLOWED_HOSTS
+      #   value: talento.contraloria-pasto-narino.gov.co

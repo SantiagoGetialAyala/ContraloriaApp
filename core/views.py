@@ -23,6 +23,7 @@ from .forms import RecognitionForm, CaseDataForm, UploadForm, PaymentForm, Decis
 from .workflows import workflow, current_step, editable_step, stage_label, actor_for, actor_for_transition, role_names, WORKFLOWS, DOCS, FIELDS, RELATIONAL_ROLES
 from .access import visible_cases, get_case, can_document, require_role
 from . import services, vacations
+from .net import client_ip
 
 ROLE_LABELS = {**dict(ROLES), **RELATIONAL_ROLES}
 KIND_TITLES = {'incapacidad': 'Incapacidades y recobro', 'viatico': 'Viáticos y gastos de viaje', 'compensatorio': 'Gestión de compensatorios', 'vacaciones': 'Vacaciones'}
@@ -78,7 +79,7 @@ def sign_in(request):
     form = AuthenticationForm(request, data=request.POST or None)
     if request.method == 'POST':
         username = request.POST.get('username', '')[:150]
-        key = hashlib.sha256((request.META.get('REMOTE_ADDR', '') + '|' + username.casefold()).encode()).hexdigest()
+        key = hashlib.sha256((client_ip(request) + '|' + username.casefold()).encode()).hexdigest()
         now = timezone.now()
         attempt = LoginAttempt.objects.filter(key=key).first()
         if attempt and attempt.failures >= 5 and attempt.last_attempt > now - timedelta(minutes=15):
